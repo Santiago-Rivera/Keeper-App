@@ -1,0 +1,567 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+header {
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  color: #2d3748;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.logo {
+  background: transparent;
+  color: #000000;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-right: 8px;
+  transition: all 0.3s ease;
+}
+
+.app-name {
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #2d3748 !important;
+  transition: all 0.3s ease !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Container principal */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 40px 0;
+  flex: 1;
+}
+
+footer {
+  background: rgba(255, 255, 255, 0.1);
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+footer p {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+.note {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.note:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+}
+
+.note h1 {
+  font-size: 1.3em;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #2d3748;
+  line-height: 1.4;
+}
+
+.note p {
+  font-size: 1em;
+  margin-bottom: 20px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+.note button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note button:hover {
+  background: rgba(239, 68, 68, 0.2);
+  transform: scale(1.1);
+}
+
+form.create-note {
+  position: relative;
+  max-width: 600px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  transition: all 0.3s ease;
+}
+
+form.create-note:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+form.create-note input {
+  width: 100%;
+  border: none;
+  padding: 16px 0;
+  outline: none;
+  font-size: 1.4em;
+  font-family: inherit;
+  font-weight: 600;
+  color: #2d3748;
+  background: transparent;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+  transition: border-color 0.3s ease;
+}
+
+form.create-note input:focus {
+  border-bottom-color: #667eea;
+}
+
+form.create-note input::placeholder {
+  color: #a0aec0;
+  font-weight: 400;
+}
+
+form.create-note textarea {
+  width: 100%;
+  border: none;
+  padding: 16px 0;
+  outline: none;
+  font-size: 1.1em;
+  font-family: inherit;
+  resize: none;
+  color: #4a5568;
+  background: transparent;
+  line-height: 1.6;
+  min-height: 60px;
+}
+
+form.create-note textarea::placeholder {
+  color: #a0aec0;
+}
+
+form.create-note textarea:focus {
+  color: #2d3748;
+}
+
+/* Estilos para el FAB de Material-UI - Tema claro */
+body.light-theme form.create-note .MuiFab-root {
+  position: absolute !important;
+  right: 24px !important;
+  bottom: -28px !important;
+  background: #000000 !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+body.light-theme form.create-note .MuiFab-root:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+  background: #333333 !important;
+}
+
+/* Estilos para el FAB de Material-UI - Tema oscuro */
+body.dark-theme form.create-note .MuiFab-root {
+  position: absolute !important;
+  right: 24px !important;
+  bottom: -28px !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+body.dark-theme form.create-note .MuiFab-root:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.4) !important;
+  background: #f0f0f0 !important;
+}
+
+/* Estilos por defecto para el FAB */
+body:not(.light-theme):not(.dark-theme) form.create-note .MuiFab-root {
+  position: absolute !important;
+  right: 24px !important;
+  bottom: -28px !important;
+  background: #000000 !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+body:not(.light-theme):not(.dark-theme) form.create-note .MuiFab-root:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+  background: #333333 !important;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .app-container {
+    padding: 0 16px;
+  }
+  
+  header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .notes-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  
+  form.create-note {
+    margin: 20px auto;
+    padding: 24px;
+    border-radius: 16px;
+  }
+  
+  form.create-note input {
+    font-size: 1.2em;
+    padding: 12px 0;
+  }
+  
+  form.create-note textarea {
+    font-size: 1em;
+    padding: 12px 0;
+  }
+  
+  .note {
+    padding: 20px;
+  }
+  
+  .note h1 {
+    font-size: 1.2em;
+  }
+  
+  .note button {
+    width: 36px;
+    height: 36px;
+    top: 14px;
+    right: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 0 12px;
+  }
+  
+  header h1 {
+    font-size: 1.4rem;
+    gap: 8px;
+  }
+  
+  form.create-note {
+    padding: 20px;
+    margin: 16px auto;
+  }
+  
+  .note {
+    padding: 16px;
+    border-radius: 12px;
+  }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Mejoras para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .note:hover {
+    transform: none;
+  }
+  
+  form.create-note .MuiFab-root:hover {
+    transform: none !important;
+  }
+}
+
+/* Tema claro (por defecto) */
+body.light-theme {
+  background: #ffffff !important;
+}
+
+body.light-theme header {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.light-theme header h1 {
+  color: #2d3748 !important;
+}
+
+body.light-theme .logo {
+  background: transparent !important;
+  color: #000000 !important;
+}
+
+body.light-theme .theme-toggle {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #2d3748 !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+body.light-theme .note,
+body.light-theme form.create-note {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.light-theme .note h1 {
+  color: #2d3748 !important;
+}
+
+body.light-theme .note p {
+  color: #4a5568 !important;
+}
+
+body.light-theme form.create-note input {
+  color: #2d3748 !important;
+  border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme form.create-note textarea {
+  color: #4a5568 !important;
+}
+
+body.light-theme form.create-note input::placeholder,
+body.light-theme form.create-note textarea::placeholder {
+  color: #a0aec0 !important;
+}
+
+body.light-theme footer p {
+  color: #000000 !important;
+}
+
+/* Tema oscuro */
+body.dark-theme {
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%) !important;
+}
+
+body.dark-theme header {
+  background: rgba(26, 32, 44, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-theme header h1 {
+  color: #f7fafc !important;
+}
+
+body.dark-theme .logo {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .theme-toggle {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f7fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.dark-theme .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+body.dark-theme .note,
+body.dark-theme form.create-note {
+  background: rgba(26, 32, 44, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-theme .note h1 {
+  color: #f7fafc !important;
+}
+
+body.dark-theme .note p {
+  color: #e2e8f0 !important;
+}
+
+body.dark-theme .note button {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fc8181 !important;
+}
+
+body.dark-theme .note button:hover {
+  background: rgba(239, 68, 68, 0.3) !important;
+}
+
+body.dark-theme form.create-note input {
+  color: #f7fafc !important;
+  border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+body.dark-theme form.create-note input:focus {
+  border-bottom-color: #667eea !important;
+}
+
+body.dark-theme form.create-note textarea {
+  color: #e2e8f0 !important;
+}
+
+body.dark-theme form.create-note input::placeholder,
+body.dark-theme form.create-note textarea::placeholder {
+  color: #718096 !important;
+}
+
+body.dark-theme footer {
+  background: rgba(26, 32, 44, 0.3) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-theme footer p {
+  color: rgba(247, 250, 252, 0.8) !important;
+}
+
+/* Estilos por defecto para asegurar que siempre haya un tema */
+body:not(.light-theme):not(.dark-theme) {
+  background: #ffffff;
+}
+
+body:not(.light-theme):not(.dark-theme) header {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body:not(.light-theme):not(.dark-theme) header h1 {
+  color: #2d3748;
+}
+
+body:not(.light-theme):not(.dark-theme) .logo {
+  background: transparent;
+  color: #000000;
+}
+
+body:not(.light-theme):not(.dark-theme) .note h1 {
+  color: #2d3748;
+}
+
+body:not(.light-theme):not(.dark-theme) .note p {
+  color: #4a5568;
+}
+
+body:not(.light-theme):not(.dark-theme) form.create-note input {
+  color: #2d3748;
+}
+
+body:not(.light-theme):not(.dark-theme) form.create-note textarea {
+  color: #4a5568;
+}
+
+body:not(.light-theme):not(.dark-theme) footer p {
+  color: #000000;
+}
